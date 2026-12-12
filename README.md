@@ -1,314 +1,133 @@
-# AI HUB
+<div align="center">
 
-> **Espelhamento do mlc-llm (mlc-ai/mlc-llm)**
+# MLC LLM
 
-O repositório principal do AI HUB contendo a interface web (Next.js/React), API própria, autenticação, orquestração e camada de controle.
+[![Installation](https://img.shields.io/badge/docs-latest-green)](https://llm.mlc.ai/docs/)
+[![License](https://img.shields.io/badge/license-apache_2-blue)](https://github.com/mlc-ai/mlc-llm/blob/main/LICENSE)
+[![Join Discoard](https://img.shields.io/badge/Join-Discord-7289DA?logo=discord&logoColor=white)](https://discord.gg/9Xpy2HGBuD)
+[![Related Repository: WebLLM](https://img.shields.io/badge/Related_Repo-WebLLM-fafbfc?logo=github)](https://github.com/mlc-ai/web-llm/)
 
----
+**Universal LLM Deployment Engine with ML Compilation**
 
-## 🎯 Responsabilidade
+[Get Started](https://llm.mlc.ai/docs/get_started/quick_start) | [Documentation](https://llm.mlc.ai/docs) | [Blog](https://blog.mlc.ai/)
 
-- **Interface Web**: Aplicação Next.js com React, Tailwind CSS, tema escuro, layout responsivo
-- **API Própria**: Endpoints REST para health, status, modelos, chat/completions, embeddings, agentes, ferramentas, providers, plugins, skills, MCP
-- **Autenticação & Sessões**: Gerenciamento de usuários, sessões de chat, histórico persistente
-- **Orquestração**: Roteamento entre camada de controle e camada computacional
-- **Dashboard**: System status, configurações, gerenciamento de agents/models/providers/tools/plugins/skills/MCP/hooks/rules
+</div>
 
----
+## About
 
-## 🏗️ Arquitetura
+MLC LLM is a machine learning compiler and high-performance deployment engine for large language models.  The mission of this project is to enable everyone to develop, optimize, and deploy AI models natively on everyone's platforms. 
 
-```
-ai-hub-mirror-mlc-llm/
-├── apps/
-│   ├── web/                 # Next.js 14+ App Router
-│   │   ├── src/
-│   │   │   ├── app/         # App Router pages
-│   │   │   ├── components/  # React components
-│   │   │   ├── lib/         # Utilities, hooks, contexts
-│   │   │   ├── styles/      # Tailwind, global styles
-│   │   │   └── types/       # TypeScript types
-│   │   ├── public/          # Static assets
-│   │   ├── package.json
-│   │   ├── tsconfig.json
-│   │   ├── next.config.js
-│   │   ├── tailwind.config.ts
-│   │   └── .env.example
-│   └── api/                 # API routes (integrated in web/app/api)
-├── packages/
-│   ├── contracts/           # Shared TypeScript contracts (Zod schemas)
-│   │   ├── src/
-│   │   │   ├── api/         # API contracts
-│   │   │   ├── agent/       # Agent engine contracts
-│   │   │   ├── execution/   # Execution engine contracts
-│   │   │   ├── inference/   # Inference engine contracts
-│   │   │   ├── model/       # Model engine contracts
-│   │   │   ├── provider/    # Provider adapter contracts
-│   │   │   ├── runtime/     # Native runtime contracts
-│   │   │   ├── registry/    # Model/Package registry contracts
-│   │   │   ├── context/     # Context engine contracts
-│   │   │   ├── memory/      # Memory engine contracts
-│   │   │   ├── tool/        # Tool engine contracts
-│   │   │   ├── workflow/    # Workflow engine contracts
-│   │   │   ├── plugin/      # Plugin engine contracts
-│   │   │   ├── skill/       # Skill engine contracts
-│   │   │   ├── mcp/         # MCP adapter contracts
-│   │   │   ├── hook/        # Hook engine contracts
-│   │   │   ├── rule/        # Rule engine contracts
-│   │   │   ├── storage/     # Storage provider contracts
-│   │   │   ├── compute/     # Compute provider contracts
-│   │   │   └── recovery/    # Recovery engine contracts
-│   │   └── package.json
-│   ├── ui/                  # Shared UI components
-│   │   ├── src/components/
-│   │   └── package.json
-│   └── config/              # Shared configuration (ESLint, Prettier, TSConfig)
-├── infrastructure/
-│   ├── cloudflare/          # Cloudflare Workers/Pages config
-│   ├── docker/              # Docker files for local/production
-│   └── github-actions/      # CI/CD workflows
-├── docs/
-│   ├── ARCHITECTURE.md
-│   ├── API_CONTRACTS.md
-│   ├── DEPLOYMENT.md
-│   └── DEVELOPMENT_GUIDE.md
-├── .github/
-│   └── workflows/
-├── .gitignore
-├── .env.example
-├── package.json             # Root workspace (pnpm/turbo)
-├── pnpm-workspace.yaml
-├── turbo.json
-├── tsconfig.base.json
-├── README.md
-├── PROJECT_STATUS.md
-├── ROADMAP.md
-├── REPOSITORIES.md
-├── COPYRIGHT.md
-├── THIRD_PARTY_NOTICES.md
-├── DEPENDENCIES.md
-├── MODEL_LICENSES.md
-└── LICENSE_POLICY.md
+<div align="center">
+<table style="width:100%">
+  <thead>
+    <tr>
+      <th style="width:15%"> </th>
+      <th style="width:20%">AMD GPU</th>
+      <th style="width:20%">NVIDIA GPU</th>
+      <th style="width:20%">Apple GPU</th>
+      <th style="width:24%">Intel GPU</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Linux / Win</td>
+      <td>✅ Vulkan, ROCm</td>
+      <td>✅ Vulkan, CUDA</td>
+      <td>N/A</td>
+      <td>✅ Vulkan</td>
+    </tr>
+    <tr>
+      <td>macOS</td>
+      <td>✅ Metal (dGPU)</td>
+      <td>N/A</td>
+      <td>✅ Metal</td>
+      <td>✅ Metal (iGPU)</td>
+    </tr>
+    <tr>
+      <td>Web Browser</td>
+      <td colspan=4>✅ WebGPU and WASM </td>
+    </tr>
+    <tr>
+      <td>iOS / iPadOS</td>
+      <td colspan=4>✅ Metal on Apple A-series GPU</td>
+    </tr>
+    <tr>
+      <td>Android</td>
+      <td colspan=2>✅ OpenCL on Adreno GPU</td>
+      <td colspan=2>✅ OpenCL on Mali GPU</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+MLC LLM compiles and runs code on MLCEngine -- a unified high-performance LLM inference engine across the above platforms. MLCEngine provides OpenAI-compatible API available through REST server, python, javascript, iOS, Android, all backed by the same engine and compiler that we keep improving with the community.
+
+## Get Started
+
+Please visit our [documentation](https://llm.mlc.ai/docs/) to get started with MLC LLM.
+- [Installation](https://llm.mlc.ai/docs/install/mlc_llm)
+- [Quick start](https://llm.mlc.ai/docs/get_started/quick_start)
+- [Introduction](https://llm.mlc.ai/docs/get_started/introduction)
+
+## Citation
+
+Please consider citing our project if you find it useful:
+
+```bibtex
+@software{mlc-llm,
+    author = {{MLC team}},
+    title = {{MLC-LLM}},
+    url = {https://github.com/mlc-ai/mlc-llm},
+    year = {2023-2025}
+}
 ```
 
----
+The underlying techniques of MLC LLM include:
 
-## 📋 Contratos Principais
+<details>
+  <summary>References (Click to expand)</summary>
 
-### API Endpoints (v1)
+  ```bibtex
+  @inproceedings{tensorir,
+      author = {Feng, Siyuan and Hou, Bohan and Jin, Hongyi and Lin, Wuwei and Shao, Junru and Lai, Ruihang and Ye, Zihao and Zheng, Lianmin and Yu, Cody Hao and Yu, Yong and Chen, Tianqi},
+      title = {TensorIR: An Abstraction for Automatic Tensorized Program Optimization},
+      year = {2023},
+      isbn = {9781450399166},
+      publisher = {Association for Computing Machinery},
+      address = {New York, NY, USA},
+      url = {https://doi.org/10.1145/3575693.3576933},
+      doi = {10.1145/3575693.3576933},
+      booktitle = {Proceedings of the 28th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 2},
+      pages = {804–817},
+      numpages = {14},
+      keywords = {Tensor Computation, Machine Learning Compiler, Deep Neural Network},
+      location = {Vancouver, BC, Canada},
+      series = {ASPLOS 2023}
+  }
 
-| Método | Endpoint | Descrição |
-|--------|----------|-----------|
-| GET | `/api/health` | Health check básico |
-| GET | `/api/status` | Status detalhado do sistema |
-| GET | `/v1/models` | Listar modelos disponíveis |
-| POST | `/v1/chat/completions` | Chat completion (streaming) |
-| POST | `/v1/embeddings` | Gerar embeddings |
-| GET | `/v1/agents` | Listar agentes |
-| POST | `/v1/agents/execute` | Executar agente |
-| GET | `/v1/tools` | Listar ferramentas |
-| POST | `/v1/tools/execute` | Executar ferramenta |
-| GET | `/v1/providers` | Listar providers |
-| GET | `/v1/plugins` | Listar plugins |
-| GET | `/v1/skills` | Listar skills |
-| GET | `/v1/mcp` | Listar servidores MCP |
+  @inproceedings{metaschedule,
+      author = {Shao, Junru and Zhou, Xiyou and Feng, Siyuan and Hou, Bohan and Lai, Ruihang and Jin, Hongyi and Lin, Wuwei and Masuda, Masahiro and Yu, Cody Hao and Chen, Tianqi},
+      booktitle = {Advances in Neural Information Processing Systems},
+      editor = {S. Koyejo and S. Mohamed and A. Agarwal and D. Belgrave and K. Cho and A. Oh},
+      pages = {35783--35796},
+      publisher = {Curran Associates, Inc.},
+      title = {Tensor Program Optimization with Probabilistic Programs},
+      url = {https://proceedings.neurips.cc/paper_files/paper/2022/file/e894eafae43e68b4c8dfdacf742bcbf3-Paper-Conference.pdf},
+      volume = {35},
+      year = {2022}
+  }
 
-### Internal Contracts (packages/contracts)
-
-- **AgentEngine**: `plan()`, `execute()`, `observe()`, `reflect()`
-- **ExecutionEngine**: `runCommand()`, `readFile()`, `writeFile()`, `editFile()`
-- **InferenceEngine**: `complete()`, `stream()`, `embed()`, `cancel()`
-- **ModelEngine**: `load()`, `unload()`, `list()`, `getInfo()`
-- **ModelProvider**: `fetchModels()`, `resolveModel()`, `validateLicense()`
-- **NativeRuntime**: `init()`, `loadModel()`, `infer()`, `unload()`
-- **ModelRegistry**: `register()`, `resolve()`, `verifyChecksum()`, `getManifest()`
-- **PackageRegistry**: `cache()`, `resolve()`, `verify()`, `buildOffline()`
-- **ContextEngine**: `build()`, `compress()`, `retrieve()`, `summarize()`
-- **MemoryEngine**: `store()`, `recall()`, `search()`, `consolidate()`
-- **ToolEngine**: `register()`, `execute()`, `validate()`, `list()`
-- **WorkflowEngine**: `define()`, `execute()`, `pause()`, `resume()`
-- **PluginEngine**: `load()`, `unload()`, `registerHook()`, `executeHook()`
-- **SkillEngine**: `load()`, `execute()`, `validate()`
-- **McpEngine**: `connect()`, `listTools()`, `callTool()`, `disconnect()`
-- **HookEngine**: `register()`, `trigger()`, `unregister()`
-- **RuleEngine**: `evaluate()`, `register()`, `list()`
-- **StorageProvider**: `read()`, `write()`, `delete()`, `list()`
-- **ComputeProvider**: `allocate()`, `deallocate()`, `execute()`, `status()`
-- **RecoveryEngine**: `backup()`, `restore()`, `verify()`, `schedule()`
-
----
-
-## 🚀 Quick Start
-
-### Pré-requisitos
-
-- Node.js 20+
-- pnpm 9+
-- Git
-
-### Instalação
-
-```bash
-# Clone
-git clone https://github.com/alfredo1995/ai-hub-mirror-mlc-llm.git
-cd ai-hub-mirror-mlc-llm
-
-# Install dependencies
-pnpm install
-
-# Build all packages
-pnpm build
-
-# Development
-pnpm dev
-
-# Production build
-pnpm build:prod
-```
-
-### Variáveis de Ambiente
-
-```bash
-cp apps/web/.env.example apps/web/.env.local
-# Edite apps/web/.env.local com suas configurações
-```
-
----
-
-## 🧪 Testes
-
-```bash
-# Unit tests
-pnpm test
-
-# Integration tests
-pnpm test:integration
-
-# E2E tests
-pnpm test:e2e
-
-# Type checking
-pnpm typecheck
-
-# Linting
-pnpm lint
-```
-
----
-
-## 📦 Deploy
-
-### Cloudflare Pages (Camada de Controle)
-
-```bash
-# Build
-pnpm build:cloudflare
-
-# Deploy
-pnpm deploy:cloudflare
-```
-
-### Docker (Camada Computacional)
-
-```bash
-docker build -t ai-hub-mirror-mlc-llm-runtime ./infrastructure/docker
-docker run -d -p 8080:8080 ai-hub-mirror-mlc-llm-runtime
-```
-
----
-
-## 📁 Estrutura de Diretórios Inicial
-
-```
-ai-hub-mirror-mlc-llm/
-├── apps/web/src/
-│   ├── app/
-│   │   ├── (auth)/
-│   │   │   ├── login/
-│   │   │   └── register/
-│   │   ├── (dashboard)/
-│   │   │   ├── chat/
-│   │   │   ├── history/
-│   │   │   ├── agents/
-│   │   │   ├── models/
-│   │   │   ├── providers/
-│   │   │   ├── tools/
-│   │   │   ├── plugins/
-│   │   │   ├── skills/
-│   │   │   ├── mcp/
-│   │   │   ├── hooks/
-│   │   │   ├── rules/
-│   │   │   ├── infrastructure/
-│   │   │   ├── system-status/
-│   │   │   └── settings/
-│   │   ├── api/
-│   │   │   ├── health/
-│   │   │   ├── status/
-│   │   │   └── v1/
-│   │   │       ├── models/
-│   │   │       ├── chat/
-│   │   │       ├── embeddings/
-│   │   │       ├── agents/
-│   │   │       ├── tools/
-│   │   │       ├── providers/
-│   │   │       ├── plugins/
-│   │   │       ├── skills/
-│   │   │       └── mcp/
-│   │   ├── layout.tsx
-│   │   ├── page.tsx
-│   │   └── globals.css
-│   ├── components/
-│   │   ├── ui/
-│   │   ├── chat/
-│   │   ├── sidebar/
-│   │   ├── layout/
-│   │   └── forms/
-│   ├── lib/
-│   │   ├── api/
-│   │   ├── auth/
-│   │   ├── hooks/
-│   │   ├── contexts/
-│   │   └── utils/
-│   └── types/
-├── packages/contracts/src/
-│   └── (contracts conforme listado acima)
-└── packages/ui/src/components/
-```
-
----
-
-## 🔗 Repositórios Relacionados
-
-| Repositório | Responsabilidade |
-|-------------|------------------|
-| [ai-hub-mirror-mlc-llm-core](https://github.com/alfredo1995/ai-hub-mirror-mlc-llm-core) | Motor próprio do agente |
-| [ai-hub-mirror-mlc-llm-runtime](https://github.com/alfredo1995/ai-hub-mirror-mlc-llm-runtime) | Runtime nativo e inferência |
-| [ai-hub-mirror-mlc-llm-models](https://github.com/alfredo1995/ai-hub-mirror-mlc-llm-models) | Registro e gerenciamento de modelos |
-| [ai-hub-mirror-mlc-llm-vendor](https://github.com/alfredo1995/ai-hub-mirror-mlc-llm-vendor) | Dependências externas arquivadas |
-| [ai-hub-mirror-mlc-llm-tools](https://github.com/alfredo1995/ai-hub-mirror-mlc-llm-tools) | Ferramentas de execução |
-| [ai-hub-mirror-mlc-llm-extensions](https://github.com/alfredo1995/ai-hub-mirror-mlc-llm-extensions) | Plugins, Skills, MCP, Hooks, Rules, Agents |
-| [ai-hub-mirror-mlc-llm-sdk](https://github.com/alfredo1995/ai-hub-mirror-mlc-llm-sdk) | SDK e contratos públicos |
-| [ai-hub-mirror-mlc-llm-infrastructure](https://github.com/alfredo1995/ai-hub-mirror-mlc-llm-infrastructure) | Infraestrutura e deploy |
-| [ai-hub-mirror-mlc-llm-recovery](https://github.com/alfredo1995/ai-hub-mirror-mlc-llm-recovery) | Backups e recuperação operacional |
-| [ai-hub-mirror-mlc-llm-packages](https://github.com/alfredo1995/ai-hub-mirror-mlc-llm-packages) | Registro de pacotes e dependências |
-| [ai-hub-mirror-mlc-llm-survival-tests](https://github.com/alfredo1995/ai-hub-mirror-mlc-llm-survival-tests) | Testes de independência tecnológica |
-
----
-
-## 📄 Licenciamento
-
-Código original: **Proprietário** — Todos os direitos reservados.
-
-Componentes de terceiros: Ver [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) e [DEPENDENCIES.md](DEPENDENCIES.md).
-
----
-
-## 📊 Status do Projeto
-
-Ver [PROJECT_STATUS.md](PROJECT_STATUS.md) para o estado atual de implementação.
-
----
-
-## 🗺️ Roadmap
-
-Ver [ROADMAP.md](ROADMAP.md) para o cronograma oficial das etapas 00-06.
+  @inproceedings{tvm,
+      author = {Tianqi Chen and Thierry Moreau and Ziheng Jiang and Lianmin Zheng and Eddie Yan and Haichen Shen and Meghan Cowan and Leyuan Wang and Yuwei Hu and Luis Ceze and Carlos Guestrin and Arvind Krishnamurthy},
+      title = {{TVM}: An Automated {End-to-End} Optimizing Compiler for Deep Learning},
+      booktitle = {13th USENIX Symposium on Operating Systems Design and Implementation (OSDI 18)},
+      year = {2018},
+      isbn = {978-1-939133-08-3},
+      address = {Carlsbad, CA},
+      pages = {578--594},
+      url = {https://www.usenix.org/conference/osdi18/presentation/chen},
+      publisher = {USENIX Association},
+      month = oct,
+  }
+  ```
+</details>
